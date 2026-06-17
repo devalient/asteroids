@@ -35,21 +35,27 @@ def main():
     # Main game loop
     while True:
         log_state()
+        # Close the game when closing the window
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
         screen.fill('black')
+        # Update the Delta Time tracker
         updatable.update(dt)
+        # Collision detection
         for asteroid_obj in asteroids:
+            # Asteroid - Player
             if asteroid_obj.collides_with(player):
                 log_event('player_hit')
                 print('Game Over')
                 sys.exit()
+            # Asteriod - Shots
             for shot_obj in shots:
                 if asteroid_obj.collides_with(shot_obj):
                     log_event('asteroid_shot')
                     shot_obj.kill()
-                    asteroid_obj.kill()
+                    asteroid_obj.split()
+        # Draw items to screen
         for drawabel_object in drawable:
             drawabel_object.draw(screen)
         player.draw(screen)
